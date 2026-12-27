@@ -73,8 +73,8 @@ export const PROJECTS: Project[] = [
       title: "FinCore",
       subtitle: "A backend-focused fintech application",
       description:
-        "An ongoing learning project focused on building a financial application with Java, Spring Boot, and PostgreSQL. The goal is to develop a stronger understanding of backend architecture, REST APIs, database design, and reliable transaction handling.",
-      technologies: ["Java", "Spring Boot", "PostgreSQL"],
+        "A simulated digital wallet, at an early stage: deposits, withdrawals and a transaction history in plain Java. A Spring Boot API and PostgreSQL come next.",
+      technologies: ["Java"],
       status: "In Development",
       theme: "burgundy",
     },
@@ -85,9 +85,10 @@ export const PROJECTS: Project[] = [
       subtitle: "Connecting students with opportunities",
       description:
         "A university placement platform designed to connect students and companies. Its features include student and company profiles, CV uploads, matching, chat, and an administrative review process for company registrations.",
-      technologies: ["Node.js", "PostgreSQL", "Supabase", "JWT"],
+      technologies: ["TypeScript", "Express", "PostgreSQL", "Supabase", "Redis"],
       status: "In Development",
       theme: "ink",
+      githubUrl: "https://github.com/bivamshu/KUPlacementCell",
     },
     {
       number: "07",

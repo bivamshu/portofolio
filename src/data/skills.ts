@@ -31,9 +31,9 @@ export const SKILLS = [
       tags: ["APIs", "Runtime"],
     },
     {
-      name: "Spring Boot",
+      name: "Express",
       role: "Backend Framework",
-      tags: ["Java", "REST"],
+      tags: ["Node.js", "REST"],
     },
     {
       name: "PostgreSQL",

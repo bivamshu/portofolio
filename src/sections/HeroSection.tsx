@@ -25,7 +25,7 @@ export default function HeroSection() {
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
 
-          {/* Left column: headline and introduction */}
+          {/* Left column: headline */}
           <motion.div
             className="md:col-span-7 md:border-r md:border-black/20 md:pr-10"
             initial={{ opacity: 0, y: 24 }}
@@ -54,7 +54,15 @@ export default function HeroSection() {
               <br />
               Game Dev.
             </h2>
+          </motion.div>
 
+          {/* Right column: introduction */}
+          <motion.div
+            className="md:col-span-5 md:self-end md:pl-2 lg:pl-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
             <Rule className="mb-5" />
 
             <p className="max-w-lg text-lg leading-relaxed text-black/65 md:text-xl">
@@ -91,50 +99,6 @@ export default function HeroSection() {
                   {label}
                 </span>
               ))}
-            </div>
-          </motion.div>
-
-          {/* Right column: portrait */}
-          <motion.div
-            className="md:col-span-5 md:pl-2 lg:pl-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="mb-3 text-right font-ui text-[10px] uppercase tracking-widest text-black/35">
-              Cover Story — Kathmandu, Nepal
-            </div>
-
-            <div className="relative flex aspect-[3/4] max-h-[580px] items-center justify-center overflow-hidden border border-black/15 bg-[#D8CDBB]">
-              <div className="text-center">
-                <div
-                  className="text-8xl text-black/25"
-                  style={{ fontFamily: "var(--font-blackletter)" }}
-                >
-                  Y
-                </div>
-
-                <p className="mt-3 font-ui text-[10px] uppercase tracking-[0.25em] text-black/40">
-                  Your Portrait
-                </p>
-
-                <p className="mt-1 font-ui text-[9px] uppercase tracking-widest text-black/30">
-                  Photograph to be added
-                </p>
-              </div>
-
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-
-              <div className="absolute bottom-4 left-4 font-ui text-[10px] uppercase tracking-widest text-black/55">
-                Kathmandu, Nepal
-              </div>
-            </div>
-
-            <div
-              className="mt-4 border-l-2 border-[var(--color-burgundy)] pl-4 text-base italic leading-relaxed text-black/60"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              "Quote"
             </div>
           </motion.div>
         </div>

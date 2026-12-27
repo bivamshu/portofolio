@@ -1,5 +1,5 @@
 
-import { supabase } from "./supabase";
+import { isSupabaseConfigured, supabase } from "./supabase";
 
 export type Article = {
   id: string;
@@ -21,6 +21,8 @@ export type Article = {
 
 // Fetch all published articles.
 export async function getPublishedArticles(): Promise<Article[]> {
+  if (!isSupabaseConfigured) return [];
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
@@ -38,6 +40,8 @@ export async function getPublishedArticles(): Promise<Article[]> {
 export async function getPublishedArticleBySlug(
   slug: string
 ): Promise<Article | null> {
+  if (!isSupabaseConfigured) return null;
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
