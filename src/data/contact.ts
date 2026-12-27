@@ -1,6 +1,6 @@
 
 export const CONTACT = {
-    email: "bivamshu,khadka86@gmail.com",
+    email: "bivamshu.khadka86@gmail.com",
     location: "Kathmandu, Nepal",
     availability: "Open to Opportunities",
   

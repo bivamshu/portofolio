@@ -1,41 +1,13 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import ArticleContent from "../../components/blog/ArticleContent";
+import { usePageTitle } from "../../lib/usePageTitle";
 
 import {
   getPublishedArticles,
   type Article,
 } from "../../lib/articles";
-
-// Extract paragraph text from the Tiptap JSON document.
-function getParagraphs(document: Record<string, unknown>): string[] {
-  const nodes = Array.isArray(document.content)
-    ? document.content
-    : [];
-
-  return nodes
-    .filter(
-      (node): node is Record<string, unknown> =>
-        typeof node === "object" && node !== null
-    )
-    .filter((node) => node.type === "paragraph")
-    .map((node) => {
-      const children = Array.isArray(node.content)
-        ? node.content
-        : [];
-
-      return children
-        .filter(
-          (child): child is Record<string, unknown> =>
-            typeof child === "object" && child !== null
-        )
-        .map((child) =>
-          typeof child.text === "string" ? child.text : ""
-        )
-        .join("");
-    })
-    .filter((paragraph) => paragraph.trim().length > 0);
-}
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -43,6 +15,8 @@ function ArticlePage() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  usePageTitle(articles.find((item) => item.slug === slug)?.title);
 
   useEffect(() => {
     let isActive = true;
@@ -141,8 +115,6 @@ function ArticlePage() {
       ? articles[articleIndex + 1]
       : undefined;
 
-  const paragraphs = getParagraphs(article.content);
-
   return (
     <main className="px-6 py-12 md:px-10 md:py-20">
       <article className="mx-auto max-w-5xl">
@@ -184,27 +156,28 @@ function ArticlePage() {
           </div>
         </header>
 
+        {article.cover_image_url && (
+          <img
+            src={article.cover_image_url}
+            alt=""
+            className="mt-10 max-h-[560px] w-full object-cover"
+          />
+        )}
+
         {/* Article body */}
+        
         <div className="mx-auto max-w-2xl py-12 md:py-16">
-          {paragraphs.length > 0 ? (
-            paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className={`mb-8 font-serif text-lg leading-[1.9] text-black/85 md:text-xl ${
-                  index === 0
-                    ? "first-letter:text-5xl first-letter:font-bold first-letter:text-[var(--color-burgundy)] first-letter:float-left first-letter:mr-2 first-letter:mt-1"
-                    : ""
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))
+          {article.content &&
+          Array.isArray(article.content.content) &&
+          article.content.content.length > 0 ? (
+            <ArticleContent key={article.id} content={article.content} />
           ) : (
             <p className="font-serif text-lg leading-8 text-black/60">
               This article doesn't have any written content yet.
             </p>
           )}
         </div>
+
 
         {/* Article navigation */}
         <footer className="border-t-2 border-[var(--color-ink)] pt-8">

@@ -5,7 +5,6 @@ export const NAVIGATION = [
         label: "Research", href: "#research"
     },
     { label: "Blog", href: "#blog"},
-    { label: "Press Room", href: "#press-room"},
     { label: "Resume", href: "#resume"},
     { label: "Contact", href: "#contact"},
 ];

@@ -75,7 +75,7 @@ export default function BlogSection() {
   );
 
   const remaining = articles.filter(
-    (article) => !article.featured
+    (article) => article.id !== featured?.id
   );
 
   return (
@@ -161,9 +161,20 @@ export default function BlogSection() {
               >
                 <Link
                   to={`/blog/${featured.slug}`}
-                  className="group mb-6 flex min-h-[260px] items-center justify-center bg-[var(--color-burgundy)] p-8 transition-opacity hover:opacity-90 md:col-span-5 md:mb-0"
+                  className="group relative mb-6 flex min-h-[260px] items-center justify-center overflow-hidden bg-[var(--color-burgundy)] p-8 transition-opacity hover:opacity-90 md:col-span-5 md:mb-0"
                 >
-                  <div className="text-center">
+                  {featured.cover_image_url && (
+                    <>
+                      <img
+                        src={featured.cover_image_url}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-black/60" />
+                    </>
+                  )}
+
+                  <div className="relative text-center">
                     <p className="mb-4 font-ui text-[10px] uppercase tracking-[0.25em] text-white/60">
                       Featured Story
                     </p>
@@ -243,11 +254,20 @@ export default function BlogSection() {
                     </span>
 
                     <span className="font-ui text-[9px] text-black/40">
-                      No. {String(index + 2).padStart(2, "0")}
+                      No. {String(index + (featured ? 2 : 1)).padStart(2, "0")}
                     </span>
                   </div>
 
                   <Link to={`/blog/${article.slug}`}>
+                    {article.cover_image_url && (
+                      <img
+                        src={article.cover_image_url}
+                        alt=""
+                        loading="lazy"
+                        className="mb-5 aspect-[16/9] w-full object-cover"
+                      />
+                    )}
+
                     <h3
                       className="text-3xl leading-tight transition-colors hover:text-[var(--color-burgundy)] md:text-4xl"
                       style={{ fontFamily: "var(--font-display)" }}

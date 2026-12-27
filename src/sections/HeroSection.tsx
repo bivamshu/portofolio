@@ -52,9 +52,7 @@ export default function HeroSection() {
               <br />
               Engineering.
               <br />
-              Endless
-              <br />
-              Curiosity.
+              
             </h2>
 
             <Rule className="mb-5" />
@@ -136,8 +134,7 @@ export default function HeroSection() {
               className="mt-4 border-l-2 border-[var(--color-burgundy)] pl-4 text-base italic leading-relaxed text-black/60"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              "The best way to understand technology is to build with it,
-              question it, and keep learning."
+              "Quote"
             </div>
           </motion.div>
         </div>

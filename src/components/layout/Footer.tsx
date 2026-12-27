@@ -1,6 +1,8 @@
 
 import { ArrowUpRight } from "lucide-react";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="bg-[var(--color-ink)] px-4 py-8 text-[var(--color-paper-light)] md:px-10">
@@ -28,7 +30,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col justify-between gap-3 pt-6 font-ui text-[9px] uppercase tracking-widest text-white/40 md:flex-row">
-          <span>© {new Date().getFullYear()} The Computational Chronicle</span>
+          <span>© {CURRENT_YEAR} The Computational Chronicle</span>
           <span>Designed & Developed with Curiosity</span>
           <span>Kathmandu, Nepal</span>
         </div>

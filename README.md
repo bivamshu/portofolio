@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# The Computational Chronicle
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Bivamshu Khadka's portfolio and journal, built with React, TypeScript, Vite,
+Tailwind CSS, Supabase and Tiptap.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Run `npm install`.
+2. Copy `.env.example` to `.env` and fill in your Supabase URL and anon key.
+3. In `supabase/migrations/0001_admin_access.sql`, replace `YOUR_LOGIN_EMAIL`,
+   then run it in the Supabase SQL editor. The `articles` table must already exist.
+4. Run `npm run dev`.
 
-## React Compiler
+Other commands: `npm run build`, `npm run lint`, `npm run preview`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing content
 
-## Expanding the Oxlint configuration
+- **Articles:** sign in at `/admin/login`.
+- **Everything else:** edit the files in `src/data`.
+- **Resume:** put the PDF in `public/` and set `pdfUrl` in `src/data/resume.ts`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Deployment
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Set both environment variables on the host, build with `npm run build` and
+serve `dist`. Client-side routes are handled by `vercel.json` on Vercel and
+`public/_redirects` on Netlify.

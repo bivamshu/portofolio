@@ -1,5 +1,8 @@
 
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+
+import { AuthProvider } from "./context/AuthContext";
 
 import Masthead from "./components/layout/Masthead";
 import NewsTicker from "./components/layout/NewsTicker";
@@ -16,9 +19,30 @@ import Footer from "./components/layout/Footer";
 
 import BlogIndexPage from "./pages/blog/BlogIndexPage";
 import BlogLayout from "./components/blog/BlogLayout";
-import ArticlePage from "./pages/blog/ArticlePage";
+import NotFoundPage from "./pages/NotFoundPage";
+
+import ScrollManager from "./components/layout/ScrollManager";
+import ProtectedRoute from "./components/admin/ProtectedRoute";
+import { usePageTitle } from "./lib/usePageTitle";
+
+// Loaded on demand: these pull in the Tiptap editor or are admin-only.
+const ArticlePage = lazy(() => import("./pages/blog/ArticlePage"));
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
+const AdminDashboardPage = lazy(() => import("./pages/admin/AdminDashboardPage"));
+const AdminArticlesPage = lazy(() => import("./pages/admin/AdminArticlesPage"));
+const ArticleEditorPage = lazy(() => import("./pages/admin/ArticleEditorPage"));
+
+function PageLoading() {
+  return (
+    <p className="px-6 py-24 text-center font-ui text-xs uppercase tracking-[0.2em] text-black/50">
+      Loading...
+    </p>
+  );
+}
 
 function HomePage() {
+  usePageTitle();
+
   return (
     <>
       <Masthead />
@@ -43,16 +67,52 @@ function HomePage() {
 function App() {
   return (
     <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
-      
-      <Routes>
-        <Route path="/" element={<HomePage />} />
+      <AuthProvider>
+        <ScrollManager />
+        <Suspense fallback={<PageLoading />}>
+        <Routes>
+          {/* Public homepage */}
+          <Route path="/" element={<HomePage />} />
 
-        <Route element={<BlogLayout />}>
-          <Route path="/blog" element={<BlogIndexPage />} />
-          <Route path="/blog/:slug" element={<ArticlePage />} />
-        </Route>
-      </Routes>
+          {/* Public blog */}
+          <Route element={<BlogLayout />}>
+            <Route path="/blog" element={<BlogIndexPage />} />
+            <Route path="/blog/:slug" element={<ArticlePage />} />
+          </Route>
 
+          {/* Public admin login */}
+          <Route
+            path="/admin/login"
+            element={<AdminLoginPage />}
+          />
+
+          {/* Protected admin routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route
+              path="/admin"
+              element={<AdminDashboardPage />}
+            />
+
+            <Route
+              path="/admin/articles"
+              element={<AdminArticlesPage />}
+            />
+
+            <Route
+              path="/admin/articles/new"
+              element={<ArticleEditorPage />}
+            />
+
+            <Route
+              path="/admin/articles/:id/edit"
+              element={<ArticleEditorPage />}
+            />
+          </Route>
+
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+        </Suspense>
+      </AuthProvider>
     </div>
   );
 }

@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import ArticleCard from "../../components/blog/ArticleCard";
-import type { BlogArticle } from "../../data/blogArticles";
+import { usePageTitle } from "../../lib/usePageTitle";
 import {
   getPublishedArticles,
   type Article,
 } from "../../lib/articles";
 
 function BlogIndexPage() {
+  usePageTitle("The Journal");
+
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,27 +49,12 @@ function BlogIndexPage() {
     };
   }, []);
 
-  // Convert the database article into the format
-  // expected by our existing ArticleCard component.
-  function toCardArticle(article: Article): BlogArticle {
-    return {
-      id: article.id,
-      slug: article.slug,
-      title: article.title,
-      excerpt: article.excerpt,
-      category: article.category,
-      readingTime: article.reading_time,
-      featured: article.featured,
-      content: [],
-    };
-  }
-
   const featuredArticle = articles.find(
     (article) => article.featured
   );
 
   const otherArticles = articles.filter(
-    (article) => !article.featured
+    (article) => article.id !== featuredArticle?.id
   );
 
   return (
@@ -139,7 +126,7 @@ function BlogIndexPage() {
               </p>
 
               <ArticleCard
-                article={toCardArticle(featuredArticle)}
+                article={featuredArticle}
               />
             </section>
           )}
@@ -161,7 +148,7 @@ function BlogIndexPage() {
                 {otherArticles.map((article) => (
                   <ArticleCard
                     key={article.id}
-                    article={toCardArticle(article)}
+                    article={article}
                   />
                 ))}
               </div>

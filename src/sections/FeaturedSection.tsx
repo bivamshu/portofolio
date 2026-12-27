@@ -24,6 +24,12 @@ function SectionLabel({ children }: { children: string }) {
   );
 }
 
+// One wide card, then pairs, then rows of three.
+function cardWidth(index: number) {
+  if (index === 0) return "md:col-span-6";
+  return index < 7 ? "md:col-span-3" : "md:col-span-3 lg:col-span-2";
+}
+
 export default function FeaturedWorksSection() {
   return (
     <section
@@ -56,46 +62,58 @@ export default function FeaturedWorksSection() {
 
         <DoubleRule />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
           {PROJECTS.map((project, index) => (
             <motion.article
               key={project.number}
-              className={`group border border-black/15 bg-[var(--color-paper-light)] ${
-                index === 0 ? "md:col-span-2" : ""
-              }`}
+              className={`group border border-black/15 bg-[var(--color-paper-light)] ${cardWidth(index)}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
             >
-              <div
-                className={`relative flex min-h-[190px] items-center justify-center overflow-hidden p-8 md:min-h-[230px] ${
-                  project.theme === "burgundy"
-                    ? "bg-[var(--color-burgundy)]"
-                    : project.theme === "ink"
-                      ? "bg-[var(--color-ink)]"
-                      : "bg-[#B8AA96]"
-                }`}
-              >
-                <span className="absolute left-5 top-4 font-ui text-[10px] uppercase tracking-[0.2em] text-white/55">
-                  Project No. {project.number}
-                </span>
-
-                <span
-                  className="select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-9xl"
-                  style={{ fontFamily: "var(--font-condensed)" }}
+              {project.image ? (
+                <div className="aspect-[16/10] overflow-hidden border-b border-black/15 bg-[var(--color-ink)]">
+                  <img
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={`relative flex min-h-[190px] items-center justify-center overflow-hidden p-8 md:min-h-[230px] ${
+                    project.theme === "burgundy"
+                      ? "bg-[var(--color-burgundy)]"
+                      : project.theme === "ink"
+                        ? "bg-[var(--color-ink)]"
+                        : "bg-[#B8AA96]"
+                  }`}
                 >
-                  {project.title}
-                </span>
+                  <span className="absolute left-5 top-4 font-ui text-[10px] uppercase tracking-[0.2em] text-white/55">
+                    Project No. {project.number}
+                  </span>
 
-                <span className="absolute bottom-4 right-5 font-ui text-[9px] uppercase tracking-[0.2em] text-white/55">
-                  {project.status}
-                </span>
-              </div>
+                  <span
+                    className="select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-9xl"
+                    style={{ fontFamily: "var(--font-condensed)" }}
+                  >
+                    {project.title}
+                  </span>
+
+                  <span className="absolute bottom-4 right-5 font-ui text-[9px] uppercase tracking-[0.2em] text-white/55">
+                    {project.status}
+                  </span>
+                </div>
+              )}
 
               <div className="p-5 md:p-7">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-ui text-[9px] uppercase tracking-[0.17em] text-[var(--color-burgundy)]">
+                    {project.image && `No. ${project.number} · `}
                     {project.category}
                   </span>
                   <span className="font-ui text-[9px] uppercase tracking-widest text-black/40">
@@ -118,11 +136,6 @@ export default function FeaturedWorksSection() {
                       {project.subtitle}
                     </p>
                   </div>
-
-                  <ArrowUpRight
-                    size={22}
-                    className="mt-1 shrink-0 text-black/35 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--color-burgundy)]"
-                  />
                 </div>
 
                 <div className="my-5 h-px bg-black/15" />
@@ -141,6 +154,30 @@ export default function FeaturedWorksSection() {
                     </span>
                   ))}
                 </div>
+
+                {(project.githubUrl || project.demoUrl) && (
+                  <div className="mt-6 flex flex-wrap gap-6 border-t border-black/15 pt-5">
+                    {[
+                      { label: "View code", href: project.githubUrl },
+                      { label: "Live demo", href: project.demoUrl },
+                    ].map(
+                      (link) =>
+                        link.href && (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${link.label}: ${project.title}`}
+                            className="inline-flex items-center gap-2 font-ui text-[10px] uppercase tracking-widest text-[var(--color-burgundy)] hover:underline"
+                          >
+                            {link.label}
+                            <ArrowUpRight size={14} />
+                          </a>
+                        )
+                    )}
+                  </div>
+                )}
               </div>
             </motion.article>
           ))}

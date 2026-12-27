@@ -1,9 +1,9 @@
 
 import { Link } from "react-router-dom";
-import type { BlogArticle } from "../../data/blogArticles";
+import type { Article } from "../../lib/articles";
 
 type ArticleCardProps = {
-  article: BlogArticle;
+  article: Article;
 };
 
 function ArticleCard({ article }: ArticleCardProps) {
@@ -15,11 +15,20 @@ function ArticleCard({ article }: ArticleCardProps) {
         </span>
 
         <span className="text-[var(--color-ink)]/60">
-          {article.readingTime} min read
+          {article.reading_time} min read
         </span>
       </div>
 
       <Link to={`/blog/${article.slug}`} className="block">
+        {article.cover_image_url && (
+          <img
+            src={article.cover_image_url}
+            alt=""
+            loading="lazy"
+            className="mb-5 aspect-[16/9] w-full object-cover"
+          />
+        )}
+
         <h2 className="font-serif text-2xl leading-tight transition-colors group-hover:text-[var(--color-burgundy)] md:text-3xl">
           {article.title}
         </h2>

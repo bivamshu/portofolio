@@ -1,5 +1,7 @@
 
 export const RESUME = {
+    // Put the file in public/ and set this to "/resume.pdf" to show the download button.
+    pdfUrl: null as string | null,
     headline: "Aspiring Software Engineer",
     introduction:
       "Computer Science student focused on software engineering, backend development, and building practical applications. Interested in understanding systems deeply and developing reliable software through continuous learning and hands-on projects.",

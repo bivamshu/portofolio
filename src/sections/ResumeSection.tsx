@@ -48,14 +48,16 @@ export default function ResumeSection() {
             </h2>
           </div>
 
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex w-fit items-center gap-3 bg-[var(--color-ink)] px-6 py-3 font-ui text-[10px] uppercase tracking-widest text-white transition-colors hover:bg-[var(--color-burgundy)]"
-          >
-            Download CV
-            <Download size={15} />
-          </a>
+          {RESUME.pdfUrl && (
+            <a
+              href={RESUME.pdfUrl}
+              download
+              className="inline-flex w-fit items-center gap-3 bg-[var(--color-ink)] px-6 py-3 font-ui text-[10px] uppercase tracking-widest text-white transition-colors hover:bg-[var(--color-burgundy)]"
+            >
+              Download CV
+              <Download size={15} />
+            </a>
+          )}
         </div>
 
         <DoubleRule />
