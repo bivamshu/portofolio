@@ -27,7 +27,7 @@ function SectionLabel({ children }: { children: string }) {
 // One wide card, then pairs, then rows of three.
 function cardWidth(index: number) {
   if (index === 0) return "md:col-span-6";
-  return index < 7 ? "md:col-span-3" : "md:col-span-3 lg:col-span-2";
+  return index < 5 ? "md:col-span-3" : "md:col-span-3 lg:col-span-2";
 }
 
 export default function FeaturedWorksSection() {
@@ -100,7 +100,7 @@ export default function FeaturedWorksSection() {
                   </span>
 
                   <span
-                    className="select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-7xl lg:text-8xl"
+                    className={`select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-7xl ${index < 5 ? "lg:text-8xl" : "lg:text-6xl"}`}
                     style={{ fontFamily: "var(--font-condensed)" }}
                   >
                     {project.title}

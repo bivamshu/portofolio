@@ -92,6 +92,19 @@ export const PROJECTS: Project[] = [
     },
     {
       number: "07",
+      category: "DevOps · CI/CD & Monitoring",
+      title: "KUPC Delivery",
+      subtitle: "A pipeline that practises its own rollback",
+      description:
+        "Every change to KU Placement Cell is tested, packed into Docker images and started like a real release. The pipeline then ships a broken version to check the site rolls back, and stops a service to check an alert arrives. Built with AI assistance; a live server comes next.",
+      technologies: ["GitHub Actions", "Docker", "Prometheus", "Grafana"],
+      status: "In Development",
+      theme: "ink",
+      image: { src: "/projects/kupc-monitoring.webp", alt: "The Grafana dashboard during a test release" },
+      githubUrl: "https://github.com/bivamshu/KUPlacementCell",
+    },
+    {
+      number: "08",
       category: "Full-Stack · Machine Learning",
       title: "Book Tracker",
       subtitle: "A private library, reader and recommender",
@@ -104,7 +117,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/book-recommender",
     },
     {
-      number: "08",
+      number: "09",
       category: "Web · Security",
       title: "Vault Key",
       subtitle: "A password manager that stays on your device",
@@ -117,7 +130,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Vault-Key-",
     },
     {
-      number: "09",
+      number: "10",
       category: "Simulation · Physics",
       title: "N-Body Simulator",
       subtitle: "Gravity in the browser",
@@ -130,7 +143,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/n-body-simulator",
     },
     {
-      number: "10",
+      number: "11",
       category: "Simulation · Statistics",
       title: "Galton Board",
       subtitle: "A thousand balls build a bell curve",
@@ -143,7 +156,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Galton-Board-simulation",
     },
     {
-      number: "11",
+      number: "12",
       category: "Simulation · Physics",
       title: "Perpetual Motion",
       subtitle: "The desk toy that seems to run for ever",
@@ -156,7 +169,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Perpetual-Motion-",
     },
     {
-      number: "12",
+      number: "13",
       category: "Desktop · Finance",
       title: "Expense Manager",
       subtitle: "A desktop app for keeping track of money",
@@ -169,7 +182,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/expenseManager",
     },
     {
-      number: "13",
+      number: "14",
       category: "Game · Team Project",
       title: "Typescape",
       subtitle: "Type to run, type to jump",
