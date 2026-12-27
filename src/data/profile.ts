@@ -1,8 +1,8 @@
 
 export const PROFILE = {
     biography: [
-      "I'm a computer science student based in Kathmandu, Nepal, interested in software engineering, computer systems, and the ways technology can solve practical problems.",
-      "I enjoy learning by building. My work and experiments span web applications, backend systems, automation tools, and the intersection of software and emerging technologies.",
+      "I'm a computer science student and game developer based in Kathmandu, Nepal, interested in software engineering, computer systems, and the ways technology can solve practical problems.",
+      "I enjoy learning by building. My work and experiments span games, physics simulations, web applications, backend systems, automation tools, and the intersection of software and emerging technologies.",
     ],
   
     mission:
@@ -15,6 +15,7 @@ export const PROFILE = {
       "Software engineering",
       "Backend systems and APIs",
       "Full-stack web development",
+      "Game development",
       "Computer science and emerging technology",
     ],
   };
@@ -29,6 +30,11 @@ export const PROFILE = {
       label: "Development",
       title: "Building Software",
       body: "Developing practical experience through web applications, backend projects, databases, and software architecture.",
+    },
+    {
+      label: "Game Development",
+      title: "Making Games",
+      body: "Designing and building games and simulations with Godot, Pygame and the web, from a chess engine to a Nepali shop.",
     },
     {
       label: "Exploration",

@@ -7,8 +7,9 @@ Tailwind CSS, Supabase and Tiptap.
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env` and fill in your Supabase URL and anon key.
-3. In `supabase/migrations/0001_admin_access.sql`, replace `YOUR_LOGIN_EMAIL`,
-   then run it in the Supabase SQL editor. The `articles` table must already exist.
+3. On a new Supabase project, run `supabase/migrations/0000_articles.sql` in the
+   SQL editor and add your login under Authentication > Users. Then replace
+   `YOUR_LOGIN_EMAIL` in `0001_admin_access.sql` and run that too.
 4. Run `npm run dev`.
 
 Other commands: `npm run build`, `npm run lint`, `npm run preview`.

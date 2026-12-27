@@ -53,11 +53,6 @@ video {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 ::selection {
   background: var(--color-burgundy);
   color: var(--color-paper-light);

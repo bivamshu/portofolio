@@ -109,8 +109,8 @@ export default function AboutSection() {
               {[
                 ["Location", "Kathmandu, Nepal"],
                 ["Field", "Computer Science"],
-                ["Focus", "Software Engineering"],
-                ["Interests", "Technology · Research · Learning"],
+                ["Focus", "Software Engineering · Game Development"],
+                ["Interests", "Games · Technology · Research"],
               ].map(([label, value]) => (
                 <div key={label} className="flex gap-3">
                   <span className="w-20 shrink-0 pt-0.5 font-ui text-[10px] uppercase tracking-widest text-black/40">

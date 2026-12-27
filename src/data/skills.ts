@@ -60,5 +60,25 @@ export const SKILLS = [
       role: "Software Architecture",
       tags: ["HTTP", "Integration"],
     },
+    {
+      name: "Godot",
+      role: "Game Engine",
+      tags: ["Games", "Simulation"],
+    },
+    {
+      name: "GDScript",
+      role: "Programming Language",
+      tags: ["Godot", "Gameplay"],
+    },
+    {
+      name: "Pygame",
+      role: "Game Library",
+      tags: ["Python", "2D"],
+    },
+    {
+      name: "SQLite",
+      role: "Database",
+      tags: ["SQL", "Local"],
+    },
   ];
   

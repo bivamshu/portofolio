@@ -18,39 +18,6 @@ export type Project = {
 export const PROJECTS: Project[] = [
     {
       number: "01",
-      category: "Backend Engineering · Fintech",
-      title: "FinCore",
-      subtitle: "A backend-focused fintech application",
-      description:
-        "An ongoing learning project focused on building a financial application with Java, Spring Boot, and PostgreSQL. The goal is to develop a stronger understanding of backend architecture, REST APIs, database design, and reliable transaction handling.",
-      technologies: ["Java", "Spring Boot", "PostgreSQL"],
-      status: "In Development",
-      theme: "burgundy",
-    },
-    {
-      number: "02",
-      category: "Full-Stack Development · Platform",
-      title: "KU Placement Cell",
-      subtitle: "Connecting students with opportunities",
-      description:
-        "A university placement platform designed to connect students and companies. Its features include student and company profiles, CV uploads, matching, chat, and an administrative review process for company registrations.",
-      technologies: ["Node.js", "PostgreSQL", "Supabase", "JWT"],
-      status: "In Development",
-      theme: "ink",
-    },
-    {
-      number: "03",
-      category: "Python · Creative Tools",
-      title: "Small World Assistant",
-      subtitle: "A workflow tool for documentary production",
-      description:
-        "A prototype designed to turn documentary scripts into organized visual research. It explores asset discovery, image and video collection, file organization, and the preparation of editing timelines.",
-      technologies: ["Python", "PySide6", "FFmpeg", "Gemini API"],
-      status: "Prototype",
-      theme: "muted",
-    },
-    {
-      number: "04",
       category: "Game · Web",
       title: "Checkmate",
       subtitle: "A story about chess, and the people you play it with",
@@ -63,7 +30,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Checkmate",
     },
     {
-      number: "05",
+      number: "02",
       category: "Game · Godot",
       title: "PASAL",
       subtitle: "A small Nepali shop you run by hand",
@@ -76,7 +43,54 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/pasal",
     },
     {
+      number: "03",
+      category: "Game · Chess Engine",
+      title: "chessPygame",
+      subtitle: "A chess game with an engine I wrote myself",
+      description:
+        "Play against eight versions of my own chess engine. It also trains puzzles, openings and endgames, and reviews your games to turn mistakes into practice.",
+      technologies: ["Python", "Pygame", "Stockfish"],
+      status: "In Development",
+      theme: "ink",
+      image: { src: "/projects/chess-pygame.webp", alt: "A game against the engine, with the move list" },
+      githubUrl: "https://github.com/bivamshu/chessPygame",
+    },
+    {
+      number: "04",
+      category: "Web · Dashboard",
+      title: "SportSphere",
+      subtitle: "A football dashboard",
+      description:
+        "Simulated live matches, league tables, player profiles and a predictor. A design demo with made-up scores.",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      status: "Demo",
+      theme: "ink",
+      image: { src: "/projects/sportsphere.webp", alt: "The dashboard with live matches" },
+    },
+    {
+      number: "05",
+      category: "Backend Engineering · Fintech",
+      title: "FinCore",
+      subtitle: "A backend-focused fintech application",
+      description:
+        "An ongoing learning project focused on building a financial application with Java, Spring Boot, and PostgreSQL. The goal is to develop a stronger understanding of backend architecture, REST APIs, database design, and reliable transaction handling.",
+      technologies: ["Java", "Spring Boot", "PostgreSQL"],
+      status: "In Development",
+      theme: "burgundy",
+    },
+    {
       number: "06",
+      category: "Full-Stack Development · Platform",
+      title: "KU Placement Cell",
+      subtitle: "Connecting students with opportunities",
+      description:
+        "A university placement platform designed to connect students and companies. Its features include student and company profiles, CV uploads, matching, chat, and an administrative review process for company registrations.",
+      technologies: ["Node.js", "PostgreSQL", "Supabase", "JWT"],
+      status: "In Development",
+      theme: "ink",
+    },
+    {
+      number: "07",
       category: "Full-Stack · Machine Learning",
       title: "Book Tracker",
       subtitle: "A private library, reader and recommender",
@@ -89,7 +103,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/book-recommender",
     },
     {
-      number: "07",
+      number: "08",
       category: "Web · Security",
       title: "Vault Key",
       subtitle: "A password manager that stays on your device",
@@ -102,7 +116,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Vault-Key-",
     },
     {
-      number: "08",
+      number: "09",
       category: "Simulation · Physics",
       title: "N-Body Simulator",
       subtitle: "Gravity in the browser",
@@ -115,7 +129,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/n-body-simulator",
     },
     {
-      number: "09",
+      number: "10",
       category: "Simulation · Statistics",
       title: "Galton Board",
       subtitle: "A thousand balls build a bell curve",
@@ -128,7 +142,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Galton-Board-simulation",
     },
     {
-      number: "10",
+      number: "11",
       category: "Simulation · Physics",
       title: "Perpetual Motion",
       subtitle: "The desk toy that seems to run for ever",
@@ -141,7 +155,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/Perpetual-Motion-",
     },
     {
-      number: "11",
+      number: "12",
       category: "Desktop · Finance",
       title: "Expense Manager",
       subtitle: "A desktop app for keeping track of money",
@@ -154,7 +168,7 @@ export const PROJECTS: Project[] = [
       githubUrl: "https://github.com/bivamshu/expenseManager",
     },
     {
-      number: "12",
+      number: "13",
       category: "Game · Team Project",
       title: "Typescape",
       subtitle: "Type to run, type to jump",
@@ -165,18 +179,6 @@ export const PROJECTS: Project[] = [
       theme: "ink",
       image: { src: "/projects/typescape.webp", alt: "Running through the first level" },
       githubUrl: "https://github.com/bivamshu/TypescapeN",
-    },
-    {
-      number: "13",
-      category: "Web · Dashboard",
-      title: "SportSphere",
-      subtitle: "A football dashboard",
-      description:
-        "Simulated live matches, league tables, player profiles and a predictor. A design demo with made-up scores.",
-      technologies: ["React", "TypeScript", "Tailwind CSS"],
-      status: "Demo",
-      theme: "ink",
-      image: { src: "/projects/sportsphere.webp", alt: "The dashboard with live matches" },
     },
   ];
   

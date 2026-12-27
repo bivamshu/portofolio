@@ -66,7 +66,9 @@ export default function FeaturedWorksSection() {
           {PROJECTS.map((project, index) => (
             <motion.article
               key={project.number}
-              className={`group border border-black/15 bg-[var(--color-paper-light)] ${cardWidth(index)}`}
+              className={`group border border-black/15 bg-[var(--color-paper-light)] ${cardWidth(index)} ${
+                index === 0 && project.image ? "lg:grid lg:grid-cols-2 lg:items-center" : ""
+              }`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -85,7 +87,7 @@ export default function FeaturedWorksSection() {
                 </div>
               ) : (
                 <div
-                  className={`relative flex min-h-[190px] items-center justify-center overflow-hidden p-8 md:min-h-[230px] ${
+                  className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden p-8 ${
                     project.theme === "burgundy"
                       ? "bg-[var(--color-burgundy)]"
                       : project.theme === "ink"
@@ -98,7 +100,7 @@ export default function FeaturedWorksSection() {
                   </span>
 
                   <span
-                    className="select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-9xl"
+                    className="select-none text-center text-6xl uppercase leading-none text-white/90 transition-transform duration-500 group-hover:scale-105 sm:text-8xl md:text-7xl lg:text-8xl"
                     style={{ fontFamily: "var(--font-condensed)" }}
                   >
                     {project.title}

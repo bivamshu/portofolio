@@ -57,9 +57,11 @@ export default function ResearchSection() {
             <motion.article
               key={area.number}
               className={`border-b border-white/20 py-7 ${
-                index % 2 === 0
-                  ? "md:border-r md:pr-8"
-                  : "md:pl-8"
+                index === 0
+                  ? "md:col-span-2"
+                  : index % 2 === 1
+                    ? "md:border-r md:pr-8"
+                    : "md:pl-8"
               }`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -80,13 +82,21 @@ export default function ResearchSection() {
                   className="max-w-md text-3xl uppercase leading-[1.05] text-[var(--color-paper-light)] md:text-4xl"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  {area.title}
+                  {area.url ? (
+                    <a href={area.url} target="_blank" rel="noreferrer" className="hover:underline">
+                      {area.title}
+                    </a>
+                  ) : (
+                    area.title
+                  )}
                 </h3>
 
-                <ArrowUpRight
-                  size={20}
-                  className="mt-1 shrink-0 text-white/40"
-                />
+                {area.url && (
+                  <ArrowUpRight
+                    size={20}
+                    className="mt-1 shrink-0 text-white/40"
+                  />
+                )}
               </div>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">

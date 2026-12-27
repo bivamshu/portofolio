@@ -52,14 +52,14 @@ export default function HeroSection() {
               <br />
               Engineering.
               <br />
-              
+              Game Dev.
             </h2>
 
             <Rule className="mb-5" />
 
             <p className="max-w-lg text-lg leading-relaxed text-black/65 md:text-xl">
-              I'm a computer science student interested in building software,
-              understanding how technology works, and turning ideas into
+              I'm a computer science student and game developer. I like building
+              software and games, understanding how technology works, and turning ideas into
               practical projects. This is where I document what I'm learning
               and what I'm building.
             </p>
@@ -83,7 +83,7 @@ export default function HeroSection() {
 
             {/* Editorial byline */}
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-black/15 pt-4">
-              {["Computer Science", "Software Development", "Technology", "Research & Learning"].map((label) => (
+              {["Computer Science", "Software Development", "Game Development", "Technology", "Research & Learning"].map((label) => (
                 <span
                   key={label}
                   className="font-ui text-[10px] uppercase tracking-[0.16em] text-black/40"
